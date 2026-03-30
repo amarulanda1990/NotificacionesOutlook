@@ -83,7 +83,7 @@ function buildMessage(isSpanish) {
       "Se ha detectado que este mensaje esta siendo enviado el " + dayName + " a las " + timeStr + ", " +
       "fuera del horario laboral corporativo (lunes a viernes, " +
       formatHour(ADMIN_CONFIG.startHour) + " - " + formatHour(ADMIN_CONFIG.endHour) + "). " +
-      "De conformidad con la normativa vigente en materia de desconexion digital y las politicas internas de Tecnoquicas, " +
+      "De conformidad con la normativa vigente en materia de desconexion digital y las politicas internas de Tecnoquímicas, " +
       "el envio de comunicaciones fuera de jornada puede generar: " +
       "1) Reconocimiento y compensacion de disponibilidad fuera de la jornada ordinaria del destinatario. " +
       "2) Incumplimiento del derecho a la desconexion digital reconocido por la legislacion laboral aplicable. " +
@@ -96,7 +96,7 @@ function buildMessage(isSpanish) {
       "fuera del horario laboral corporativo (lunes a viernes, " +
       formatHour(ADMIN_CONFIG.startHour) + " \u2013 " + formatHour(ADMIN_CONFIG.endHour) + ").\n\n" +
       "De conformidad con la normativa vigente en materia de desconexi\u00f3n digital y las pol\u00edticas internas " +
-      "de **Tecnoquicas**, se informa que el env\u00edo de comunicaciones fuera de jornada puede generar las " +
+      "de **Tecnoquímicas**, se informa que el env\u00edo de comunicaciones fuera de jornada puede generar las " +
       "siguientes implicaciones:\n\n" +
       "1. Reconocimiento y compensaci\u00f3n de disponibilidad fuera de la jornada ordinaria del destinatario.\n" +
       "2. Incumplimiento del derecho a la desconexi\u00f3n digital reconocido por la legislaci\u00f3n laboral aplicable.\n" +
@@ -114,7 +114,7 @@ function buildMessage(isSpanish) {
       "This message is being sent on " + dayNameEN + " at " + timeStr + ", " +
       "outside corporate working hours (Monday to Friday, " +
       formatHour(ADMIN_CONFIG.startHour) + " - " + formatHour(ADMIN_CONFIG.endHour) + "). " +
-      "In accordance with applicable digital disconnection regulations and Tecnoquicas internal policies, " +
+      "In accordance with applicable digital disconnection regulations and Tecnoquímicas internal policies, " +
       "sending communications outside working hours may result in: " +
       "1) Recognition and compensation of availability outside the recipient's regular working hours. " +
       "2) Violation of the right to digital disconnection recognized by applicable labor law. " +
@@ -126,7 +126,7 @@ function buildMessage(isSpanish) {
       "This message is being sent on **" + dayNameEN + " at " + timeStr + "**, " +
       "outside corporate working hours (Monday to Friday, " +
       formatHour(ADMIN_CONFIG.startHour) + " \u2013 " + formatHour(ADMIN_CONFIG.endHour) + ").\n\n" +
-      "In accordance with applicable digital disconnection regulations and **Tecnoquicas** internal policies, " +
+      "In accordance with applicable digital disconnection regulations and **Tecnoquímicas** internal policies, " +
       "sending communications outside working hours may generate the following implications:\n\n" +
       "1. Recognition and compensation of availability outside the recipient\u2019s regular working hours.\n" +
       "2. Violation of the right to digital disconnection recognized by applicable labor law.\n" +

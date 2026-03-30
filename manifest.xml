@@ -11,11 +11,11 @@
        ================================================================ -->
   <Id>a3f7c2d1-84be-4f9a-b5e0-9c12d3e4f501</Id>
   <Version>1.0.0.0</Version>
-  <ProviderName>Tecnoquicas</ProviderName>
+  <ProviderName>Tecnoquímicas</ProviderName>
   <DefaultLocale>es-ES</DefaultLocale>
   <DisplayName DefaultValue="Aviso Horario Laboral"/>
   <Description DefaultValue="Alerta legal cuando se envían correos fuera del horario laboral corporativo."/>
-  <SupportUrl DefaultValue="https://amarulanda1990.github.io/NotificacionesOutlook/index.html"/>
+  <SupportUrl DefaultValue="https://amarulanda1990.github.io/NotificacionesOutlook/taskpane.html"/>
 
   <IconUrl DefaultValue="https://amarulanda1990.github.io/NotificacionesOutlook/assets/icon-80.png"/>
   <HighResolutionIconUrl DefaultValue="https://amarulanda1990.github.io/NotificacionesOutlook/assets/icon-80.png"/>
