@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xsi:type="MailApp">
+
+  <!-- ================================================================
+       IDENTIFICACIÓN DEL ADD-IN
+       URL de hosting: GitHub Pages
+       ================================================================ -->
+  <Id>a3f7c2d1-84be-4f9a-b5e0-9c12d3e4f501</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Tecnoquicas</ProviderName>
+  <DefaultLocale>es-ES</DefaultLocale>
+  <DisplayName DefaultValue="Aviso Horario Laboral"/>
+  <Description DefaultValue="Alerta legal cuando se envían correos fuera del horario laboral corporativo."/>
+  <SupportUrl DefaultValue="https://amarulanda1990.github.io/NotificacionesOutlook/index.html"/>
+
+  <IconUrl DefaultValue="https://amarulanda1990.github.io/NotificacionesOutlook/assets/icon-80.png"/>
+  <HighResolutionIconUrl DefaultValue="https://amarulanda1990.github.io/NotificacionesOutlook/assets/icon-80.png"/>
+
+  <!-- Permiso mínimo necesario para leer información del mensaje y completar el evento -->
+  <Permissions>ReadItem</Permissions>
+
+  <!-- Requisito base (fallback para clientes que no soporten VersionOverrides) -->
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://amarulanda1990.github.io/NotificacionesOutlook/taskpane.html"/>
+        <RequestedHeight>250</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+
+  <!-- ================================================================
+       VERSION OVERRIDES V1_0 (wrapper de compatibilidad)
+       ================================================================ -->
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides"
+                    xsi:type="VersionOverridesV1_0">
+
+    <!-- ================================================================
+         VERSION OVERRIDES V1_1 (funcionalidad real del add-in)
+         ================================================================ -->
+    <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1"
+                      xsi:type="VersionOverridesV1_1">
+
+      <!-- Mailbox 1.15: soporte para errorMessageMarkdown en Smart Alerts -->
+      <Requirements>
+        <bt:Sets DefaultMinVersion="1.15">
+          <bt:Set Name="Mailbox"/>
+        </bt:Sets>
+      </Requirements>
+
+      <Hosts>
+        <Host xsi:type="MailHost">
+
+          <!-- ============================================================
+               RUNTIMES DUALES
+               - Browser runtime: Outlook Web, Mac, nuevo Outlook Windows
+                 → carga commands.html (que a su vez carga launchevent.js)
+               - JavaScript runtime: Outlook Windows clásico
+                 → carga launchevent.js directamente (Override)
+               ============================================================ -->
+          <Runtimes>
+            <Runtime resid="WebViewRuntime.Url">
+              <Override type="javascript" resid="JSRuntime.Url"/>
+            </Runtime>
+          </Runtimes>
+
+          <DesktopFormFactor>
+            <FunctionFile resid="Commands.Url"/>
+
+            <!-- Botón en la barra de herramientas de composición -->
+            <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+              <OfficeTab id="TabDefault">
+                <Group id="com.tecnoquicas.workhours.group">
+                  <Label resid="GroupLabel"/>
+                  <Control xsi:type="Button" id="com.tecnoquicas.workhours.button">
+                    <Label resid="ButtonLabel"/>
+                    <Supertip>
+                      <Title resid="ButtonLabel"/>
+                      <Description resid="ButtonTooltip"/>
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="Icon.16x16"/>
+                      <bt:Image size="32" resid="Icon.32x32"/>
+                      <bt:Image size="80" resid="Icon.80x80"/>
+                    </Icon>
+                    <Action xsi:type="ShowTaskpane">
+                      <SourceLocation resid="Taskpane.Url"/>
+                    </Action>
+                  </Control>
+                </Group>
+              </OfficeTab>
+            </ExtensionPoint>
+
+            <!-- ============================================================
+                 SMART ALERT: se activa cuando el usuario hace clic en Enviar
+                 SendMode="SoftBlock":
+                   - Si el add-in falla o no está disponible, el correo SE ENVÍA
+                   - Si el add-in responde con allowEvent:false, se muestra el dialog
+                   - El usuario puede aun así enviar desde la ventana de composición
+                 ============================================================ -->
+            <ExtensionPoint xsi:type="LaunchEvent">
+              <LaunchEvents>
+                <LaunchEvent
+                  Type="OnMessageSend"
+                  FunctionName="onMessageSendHandler"
+                  SendMode="SoftBlock"/>
+              </LaunchEvents>
+              <SourceLocation resid="WebViewRuntime.Url"/>
+            </ExtensionPoint>
+
+          </DesktopFormFactor>
+        </Host>
+      </Hosts>
+
+      <Resources>
+        <bt:Images>
+          <bt:Image id="Icon.16x16" DefaultValue="https://amarulanda1990.github.io/NotificacionesOutlook/assets/icon-16.png"/>
+          <bt:Image id="Icon.32x32" DefaultValue="https://amarulanda1990.github.io/NotificacionesOutlook/assets/icon-32.png"/>
+          <bt:Image id="Icon.80x80" DefaultValue="https://amarulanda1990.github.io/NotificacionesOutlook/assets/icon-80.png"/>
+        </bt:Images>
+        <bt:Urls>
+          <bt:Url id="Commands.Url"       DefaultValue="https://amarulanda1990.github.io/NotificacionesOutlook/commands.html"/>
+          <bt:Url id="WebViewRuntime.Url" DefaultValue="https://amarulanda1990.github.io/NotificacionesOutlook/commands.html"/>
+          <bt:Url id="JSRuntime.Url"      DefaultValue="https://amarulanda1990.github.io/NotificacionesOutlook/launchevent.js"/>
+          <bt:Url id="Taskpane.Url"       DefaultValue="https://amarulanda1990.github.io/NotificacionesOutlook/taskpane.html"/>
+        </bt:Urls>
+        <bt:ShortStrings>
+          <bt:String id="GroupLabel"  DefaultValue="Horario Laboral"/>
+          <bt:String id="ButtonLabel" DefaultValue="Ver Horario"/>
+        </bt:ShortStrings>
+        <bt:LongStrings>
+          <bt:String id="ButtonTooltip"
+            DefaultValue="Consulta el horario laboral corporativo y el estado de la alerta de desconexión digital."/>
+        </bt:LongStrings>
+      </Resources>
+
+    </VersionOverrides>
+  </VersionOverrides>
+</OfficeApp>

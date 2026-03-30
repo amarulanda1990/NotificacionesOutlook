@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8"/>
+  <!--
+    commands.html — Browser Runtime Host Page
+    ==========================================
+    Esta página es cargada silenciosamente por Outlook en:
+      - Outlook Web App
+      - Outlook en Mac (16.65+)
+      - Nuevo Outlook en Windows
+
+    NO tiene UI visible. Su único propósito es cargar office.js
+    y luego launchevent.js para registrar el handler del evento OnMessageSend.
+
+    IMPORTANTE: office.js debe cargarse ANTES que launchevent.js.
+  -->
+  <script
+    type="text/javascript"
+    src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js">
+  </script>
+</head>
+<body>
+  <script type="text/javascript" src="launchevent.js"></script>
+</body>
+</html>

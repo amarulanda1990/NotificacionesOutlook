@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Horario Laboral — Tecnoquicas</title>
+  <link rel="stylesheet" href="taskpane.css"/>
+  <script type="text/javascript"
+    src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js">
+  </script>
+</head>
+<body>
+
+  <header>
+    <h1 id="header-title">Horario Laboral</h1>
+    <p id="header-sub">Política de desconexión digital · Tecnoquicas</p>
+  </header>
+
+  <main>
+
+    <!-- Tarjeta de estado actual -->
+    <div id="statusCard" class="status-card inside">
+      <div id="statusLabel" class="status-label">Estado actual</div>
+      <div id="statusTime" class="status-time">--:--:--</div>
+      <div id="statusDesc" class="status-desc">Calculando...</div>
+    </div>
+
+    <!-- Horario configurado -->
+    <div class="info-section">
+      <h2 id="scheduleTitle">Horario corporativo</h2>
+      <div class="info-row">
+        <span class="label" id="labelDays">Días laborables</span>
+        <span class="value" id="workingDaysDisplay">—</span>
+      </div>
+      <div class="info-row">
+        <span class="label" id="labelHours">Horario</span>
+        <span class="value" id="workingHoursDisplay">—</span>
+      </div>
+    </div>
+
+    <!-- Aviso legal -->
+    <div class="legal-notice">
+      <strong id="legalTitle">Aviso legal</strong>
+      <span id="legalText">
+        De conformidad con la normativa de desconexión digital y las políticas de Tecnoquicas,
+        los correos enviados fuera del horario laboral pueden generar implicaciones legales
+        para el remitente.
+      </span>
+    </div>
+
+  </main>
+
+  <footer>
+    <span id="footerText">Tecnoquicas · Política de Desconexión Digital</span>
+  </footer>
+
+  <script type="text/javascript" src="taskpane.js"></script>
+</body>
+</html>
