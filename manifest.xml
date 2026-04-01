@@ -10,7 +10,7 @@
        URL de hosting: GitHub Pages
        ================================================================ -->
   <Id>a3f7c2d1-84be-4f9a-b5e0-9c12d3e4f501</Id>
-  <Version>1.0.0.0</Version>
+  <Version>1.0.1.0</Version>
   <ProviderName>Tecnoquímicas</ProviderName>
   <DefaultLocale>es-ES</DefaultLocale>
   <DisplayName DefaultValue="Aviso Horario Laboral"/>
@@ -53,9 +53,11 @@
     <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1"
                       xsi:type="VersionOverridesV1_1">
 
-      <!-- Mailbox 1.15: soporte para errorMessageMarkdown en Smart Alerts -->
+      <!-- Mailbox 1.12: soporte mínimo para Smart Alerts (OnMessageSend)
+           Nota: errorMessageMarkdown requiere 1.15; si el cliente no lo soporta
+           se usa solo errorMessage (plain text). Ambos casos funcionan correctamente. -->
       <Requirements>
-        <bt:Sets DefaultMinVersion="1.15">
+        <bt:Sets DefaultMinVersion="1.12">
           <bt:Set Name="Mailbox"/>
         </bt:Sets>
       </Requirements>

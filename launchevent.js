@@ -19,19 +19,63 @@
 
 // ─── CONFIGURACIÓN CENTRALIZADA (editar aquí para cambiar el horario) ─────────
 var ADMIN_CONFIG = {
-  startHour:   8,               // Hora de inicio de jornada (formato 24h): 8 = 08:00
-  endHour:     18,              // Hora de fin de jornada (formato 24h): 18 = 18:00
+  startHour:   7,               // Hora de inicio de jornada (formato 24h): 7 = 07:00
+  endHour:     19,              // Hora de fin de jornada (formato 24h): 19 = 19:00
   workingDays: [1, 2, 3, 4, 5] // Días laborables: 0=Dom, 1=Lun, 2=Mar, 3=Mié, 4=Jue, 5=Vie, 6=Sáb
 };
 
+// ─── FESTIVOS COLOMBIA 2026 ───────────────────────────────────────────────────
+// Formato: "YYYY-MM-DD" (basado en Ley 51 de 1983 - Ley Emiliani)
+// Los festivos se actualizan aquí; extender para años futuros si es necesario.
+var COLOMBIA_HOLIDAYS_2026 = [
+  "2026-01-01", // Año Nuevo (inamovible)
+  "2026-01-12", // Reyes Magos (trasladado al lunes)
+  "2026-03-23", // San José (trasladado al lunes)
+  "2026-04-02", // Jueves Santo (inamovible)
+  "2026-04-03", // Viernes Santo (inamovible)
+  "2026-05-01", // Día del Trabajo (inamovible)
+  "2026-05-18", // Ascensión del Señor (trasladado al lunes)
+  "2026-06-08", // Corpus Christi (trasladado al lunes)
+  "2026-06-15", // Sagrado Corazón de Jesús (trasladado al lunes)
+  "2026-07-20", // Independencia de Colombia (inamovible)
+  "2026-08-07", // Batalla de Boyacá (inamovible)
+  "2026-08-17", // Asunción de la Virgen (trasladado al lunes)
+  "2026-10-12", // Día de la Raza (trasladado al lunes)
+  "2026-11-02", // Todos los Santos (trasladado al lunes)
+  "2026-11-16", // Independencia de Cartagena (trasladado al lunes)
+  "2026-12-08", // Inmaculada Concepción (inamovible)
+  "2026-12-25"  // Navidad (inamovible)
+];
+
+// Helper: convierte Date a string "YYYY-MM-DD" en hora local del dispositivo
+function toLocalDateString(date) {
+  var y = date.getFullYear();
+  var m = date.getMonth() + 1;
+  var d = date.getDate();
+  return y + "-" + (m < 10 ? "0" + m : m) + "-" + (d < 10 ? "0" + d : d);
+}
+
+// Helper: indica si la fecha dada es festivo en Colombia
+function isColomboHoliday(date) {
+  var dateStr = toLocalDateString(date);
+  return COLOMBIA_HOLIDAYS_2026.indexOf(dateStr) !== -1;
+}
+
 // ─── DETECCIÓN DE HORARIO ─────────────────────────────────────────────────────
+// Usa la hora LOCAL del dispositivo del empleado (new Date() ya es hora local).
+// Así se respeta la zona horaria donde se encuentre el usuario.
 function isOutsideWorkingHours() {
   var now        = new Date();
   var dayOfWeek  = now.getDay();   // 0=Domingo ... 6=Sábado
   var hour       = now.getHours();
   var minute     = now.getMinutes();
 
-  // ¿Es día laborable?
+  // ¿Es festivo en Colombia?
+  if (isColomboHoliday(now)) {
+    return true;
+  }
+
+  // ¿Es día laborable (lunes a viernes)?
   var isWorkingDay = ADMIN_CONFIG.workingDays.indexOf(dayOfWeek) !== -1;
   if (!isWorkingDay) {
     return true;
@@ -81,9 +125,9 @@ function buildMessage(isSpanish) {
     var plain =
       "AVISO LEGAL - COMUNICACION FUERA DE HORARIO LABORAL. " +
       "Se ha detectado que este mensaje esta siendo enviado el " + dayName + " a las " + timeStr + ", " +
-      "fuera del horario laboral corporativo (lunes a viernes, " +
+      "fuera del horario laboral corporativo (lunes a viernes y dias no festivos, " +
       formatHour(ADMIN_CONFIG.startHour) + " - " + formatHour(ADMIN_CONFIG.endHour) + "). " +
-      "De conformidad con la normativa vigente en materia de desconexion digital y las politicas internas de Tecnoquímicas, " +
+      "De conformidad con la normativa vigente en materia de desconexion digital y las politicas internas de Tecnoquimicas, " +
       "el envio de comunicaciones fuera de jornada puede generar: " +
       "1) Reconocimiento y compensacion de disponibilidad fuera de la jornada ordinaria del destinatario. " +
       "2) Incumplimiento del derecho a la desconexion digital reconocido por la legislacion laboral aplicable. " +
@@ -93,7 +137,7 @@ function buildMessage(isSpanish) {
     var markdown =
       "**AVISO LEGAL \u2014 COMUNICACI\u00d3N FUERA DE HORARIO LABORAL**\n\n" +
       "Se ha detectado que este mensaje est\u00e1 siendo enviado el **" + dayName + " a las " + timeStr + "**, " +
-      "fuera del horario laboral corporativo (lunes a viernes, " +
+      "fuera del horario laboral corporativo (lunes a viernes y d\u00edas no festivos, " +
       formatHour(ADMIN_CONFIG.startHour) + " \u2013 " + formatHour(ADMIN_CONFIG.endHour) + ").\n\n" +
       "De conformidad con la normativa vigente en materia de desconexi\u00f3n digital y las pol\u00edticas internas " +
       "de **Tecnoquímicas**, se informa que el env\u00edo de comunicaciones fuera de jornada puede generar las " +
@@ -112,9 +156,9 @@ function buildMessage(isSpanish) {
     var plainEN =
       "LEGAL NOTICE - COMMUNICATION OUTSIDE WORKING HOURS. " +
       "This message is being sent on " + dayNameEN + " at " + timeStr + ", " +
-      "outside corporate working hours (Monday to Friday, " +
+      "outside corporate working hours (Monday to Friday and non-holiday days, " +
       formatHour(ADMIN_CONFIG.startHour) + " - " + formatHour(ADMIN_CONFIG.endHour) + "). " +
-      "In accordance with applicable digital disconnection regulations and Tecnoquímicas internal policies, " +
+      "In accordance with applicable digital disconnection regulations and Tecnoquimicas internal policies, " +
       "sending communications outside working hours may result in: " +
       "1) Recognition and compensation of availability outside the recipient's regular working hours. " +
       "2) Violation of the right to digital disconnection recognized by applicable labor law. " +
@@ -124,9 +168,9 @@ function buildMessage(isSpanish) {
     var markdownEN =
       "**LEGAL NOTICE \u2014 COMMUNICATION OUTSIDE WORKING HOURS**\n\n" +
       "This message is being sent on **" + dayNameEN + " at " + timeStr + "**, " +
-      "outside corporate working hours (Monday to Friday, " +
+      "outside corporate working hours (Monday to Friday and non-holiday days, " +
       formatHour(ADMIN_CONFIG.startHour) + " \u2013 " + formatHour(ADMIN_CONFIG.endHour) + ").\n\n" +
-      "In accordance with applicable digital disconnection regulations and **Tecnoquímicas** internal policies, " +
+      "In accordance with applicable digital disconnection regulations and **Tecnoquimicas** internal policies, " +
       "sending communications outside working hours may generate the following implications:\n\n" +
       "1. Recognition and compensation of availability outside the recipient\u2019s regular working hours.\n" +
       "2. Violation of the right to digital disconnection recognized by applicable labor law.\n" +
