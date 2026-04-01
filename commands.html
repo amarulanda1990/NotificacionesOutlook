@@ -14,13 +14,25 @@
     y luego launchevent.js para registrar el handler del evento OnMessageSend.
 
     IMPORTANTE: office.js debe cargarse ANTES que launchevent.js.
+
+    OPTIMIZACIÓN: preload hint para reducir latencia de carga inicial
+    y evitar el diálogo "está tardando más de lo esperado" en Outlook Web.
   -->
+
+  <!-- Precarga office.js para que el navegador lo descargue en paralelo -->
+  <link rel="preload"
+        href="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"
+        as="script"/>
+
+  <!-- office.js DEBE ser síncrono (no defer/async) — requerimiento de Microsoft -->
   <script
     type="text/javascript"
     src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js">
   </script>
+
+  <!-- launchevent.js en el <head> para reducir un ciclo de red adicional -->
+  <script type="text/javascript" src="launchevent.js"></script>
 </head>
 <body>
-  <script type="text/javascript" src="launchevent.js"></script>
 </body>
 </html>
